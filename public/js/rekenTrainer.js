@@ -65,21 +65,24 @@ function controleerAntwoord() {
   toonVolgendeOefening();
 }
 
-okBtn.addEventListener("click", controleerAntwoord);
-antwoordInput.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") controleerAntwoord();
-});
+if (okBtn) {
+  okBtn.addEventListener("click", controleerAntwoord);
+}
+if (antwoordInput) {
+  antwoordInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") controleerAntwoord();
+  });
+}
 
 if (resetBtn) {
   resetBtn.addEventListener("click", () => {
-    document
-      .querySelectorAll("input[type='checkbox']")
-      .forEach((cb) => (cb.checked = false));
-    document.querySelector("input[name='aantal']").value = "";
+    resetBtn.closest("form").reset();
   });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  toonVolgendeOefening();
-  startTimer();
+  if (typeof oefeningen !== "undefined" && vraagEl) {
+    toonVolgendeOefening();
+    startTimer();
+  }
 });
